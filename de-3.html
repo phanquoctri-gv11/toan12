@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ĐỀ ÔN TẬP TOÁN 12 (de-3)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .topbar-title { font-weight: 700; font-size: 15px; }
+    .timer {
+      background: rgba(255,255,255,.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .container { max-width: 720px; margin: 12px auto; padding: 0 10px; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .info-grid { grid-template-columns: 1fr; } }
+    label.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+    .part-banner {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 14px 0 10px;
+      font-size: 15px;
+    }
+    .q-header { font-weight: 700; color: #be185d; margin-bottom: 6px; font-size: 16px; }
+    .q-stem { margin-bottom: 10px; overflow-x: auto; }
+    .q-img-wrap { text-align: center; margin: 10px 0; }
+    .q-img { max-width: 100%; height: auto; max-height: 280px; border-radius: 6px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0; }
+    .q-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: center; }
+    .q-table th, .q-table td { border: 1px solid #94a3b8; padding: 6px 8px; }
+    .q-table th { background: #f8fafc; font-weight: 600; }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      transition: .15s;
+      text-align: left;
+      font-size: 15px;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .opt-badge {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-badge { background: var(--primary); color: #fff; }
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .tf-row:first-child { border-top: none; }
+    .tf-text { flex: 1; font-size: 15px; }
+    .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .tf-btn {
+      padding: 7px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tf-btn.active-d { background: #15803d; color: #fff; border-color: #15803d; }
+    .tf-btn.active-s { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .short-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+    .progress-txt { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .alert-closed { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .alert-info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .result-card { text-align: center; padding: 24px 16px; }
+    .score-big { font-size: 46px; font-weight: 800; color: var(--primary); margin: 8px 0; }
+    .score-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .score-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 6px; font-size: 13px; }
+    .score-pill b { display: block; font-size: 17px; color: var(--text); margin-top: 2px; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-title">ĐỀ ÔN TẬP TOÁN 12</div>
+    <div class="timer" id="timerBox">90:00</div>
+  </div>
+
+  <div class="container">
+    <div id="statusBanner" class="alert-box alert-info" style="display:none;"></div>
+
+    <div id="examArea">
+      <div class="card">
+        <div class="info-grid">
+          <div>
+            <label class="field-label" for="hoTen">Họ và tên học sinh *</label>
+            <input type="text" id="hoTen" placeholder="VD: Nguyễn Văn An" />
+          </div>
+          <div>
+            <label class="field-label" for="lop">Lớp *</label>
+            <input type="text" id="lop" placeholder="VD: 12A1" />
+          </div>
+        </div>
+      </div>
+
+      <div id="questionsContainer"></div>
+    </div>
+
+    <div id="resultArea" class="card result-card" style="display:none;"></div>
+  </div>
+
+  <div class="bottom-bar" id="bottomBar">
+    <div class="progress-txt" id="progressTxt">Đã làm: 0 / 22 câu</div>
+    <button class="submit-btn" id="submitBtn" onclick="submitExam()">Nộp bài</button>
+  </div>
+
+  <script>
+    const MA_DE = "de-3";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyvEfWQndbDWYrTYiCNYACuT6LekDj_4m6QkxYe1TuugWt10ZOMr3pUbYb9sGKPiQ95Wg/exec";
+    const QUESTIONS = [{"num": 1, "part": 1, "stem": "Hàm số $y = \\sqrt{x^2 - x}$ nghịch biến trên khoảng nào dưới đây?", "media": "", "options": ["$(-\\infty; 0)$", "$\\left(-\\infty; \\dfrac{1}{2}\\right)$", "$(1; +\\infty)$", "$(0; 1)$"]}, {"num": 2, "part": 1, "stem": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng xét dấu của $f'(x)$ như hình bên. Số điểm cực trị của hàm số $y = f(x)$ là", "media": "<div class=\"q-img-wrap\"><img src=\"img/de-3/q2.png\" alt=\"Hình câu 2\" class=\"q-img\"></div>", "options": ["$3$", "$2$", "$1$", "$4$"]}, {"num": 3, "part": 1, "stem": "Giá trị lớn nhất của hàm số $y = \\sqrt{x + 2} - x$ trên tập xác định của nó là", "media": "", "options": ["$-\\dfrac{5}{4}$", "$\\sqrt{3} - 1$", "$\\dfrac{9}{4}$", "$2$"]}, {"num": 4, "part": 1, "stem": "Đường cong trong hình vẽ bên là đồ thị của hàm số nào  dưới đây?", "media": "<div class=\"q-img-wrap\"><img src=\"img/de-3/q4.png\" alt=\"Hình câu 4\" class=\"q-img\"></div>", "options": ["$y = \\dfrac{-2x + 2}{x + 1}$", "$y = \\dfrac{-x + 2}{x + 2}$", "$y = \\dfrac{2x - 2}{x + 1}$", "$y = \\dfrac{-2x + 2}{x - 1}$"]}, {"num": 5, "part": 1, "stem": "Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $BC$ và $B'C'$. Khẳng định nào sau đây <strong>sai</strong>?", "media": "<div class=\"q-img-wrap\"><img src=\"img/de-3/q5.png\" alt=\"Hình câu 5\" class=\"q-img\"></div>", "options": ["$\\overrightarrow{AA'} + \\overrightarrow{AB} = \\overrightarrow{AB'}$", "$\\overrightarrow{BC} = 2\\overrightarrow{B'N}$", "$\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{MN}$", "$\\overrightarrow{AM} = \\overrightarrow{A'N}$"]}, {"num": 6, "part": 1, "stem": "Cho tứ diện $ABCD$. Gọi $P$, $Q$ lần lượt là trung điểm của   $AB$ và $CD$. Khẳng định nào  đúng?", "media": "", "options": ["$\\overrightarrow{PQ} = \\dfrac{1}{2}\\left(\\overrightarrow{AD} - \\overrightarrow{BC}\\right)$", "$\\overrightarrow{PQ} = \\dfrac{1}{2}\\left(\\overrightarrow{AC} + \\overrightarrow{BD}\\right)$", "$\\overrightarrow{PQ} = \\dfrac{1}{2}\\left(\\overrightarrow{CA} + \\overrightarrow{DB}\\right)$", "$\\overrightarrow{PQ} = \\overrightarrow{AC} + \\overrightarrow{BD}$"]}, {"num": 7, "part": 1, "stem": "Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{C'A'}$ bằng", "media": "<div class=\"q-img-wrap\"><img src=\"img/de-3/q7.png\" alt=\"Hình câu 7\" class=\"q-img\"></div>", "options": ["$90^\\circ$", "$45^\\circ$", "$135^\\circ$", "$60^\\circ$"]}, {"num": 8, "part": 1, "stem": "Cho hình chóp tứ giác đều $S.ABCD$ có độ dài tất cả các cạnh bằng $a$. Tích vô hướng $\\overrightarrow{AS} \\cdot \\overrightarrow{BC}$ bằng", "media": "", "options": ["$-\\dfrac{a^2\\sqrt{3}}{2}$", "$-\\dfrac{a^2}{2}$", "$\\dfrac{a^2\\sqrt{3}}{2}$", "$\\dfrac{a^2}{2}$"]}, {"num": 9, "part": 1, "stem": "Trong không gian $Oxyz$, cho vectơ $\\overrightarrow{a} = 3\\overrightarrow{k} - 2\\overrightarrow{j} + \\overrightarrow{i}$. Tọa độ của vectơ $\\overrightarrow{a}$ là", "media": "", "options": ["$(3; -2; 1)$", "$(1; 2; 3)$", "$(1; -2; 3)$", "$(-2; 1; 3)$"]}, {"num": 10, "part": 1, "stem": "Trong không gian $Oxyz$, cho ba điểm $A(1; 2; -1)$, $B(-1; 0; 2)$ và $C(3; 4; 0)$. Tọa độ điểm $M$ thỏa mãn $2\\overrightarrow{MA} + 3\\overrightarrow{MC} = \\overrightarrow{MB}$ là", "media": "", "options": ["$M(3; -4; -1)$", "$M(3; 4; 1)$", "$M(3; 4; -1)$", "$M(-3; 4; -1)$"]}, {"num": 11, "part": 1, "stem": "Cân nặng (kg) của $50$ quả mít trong một khu vườn được thống kê ở bảng bên. Phương sai của mẫu số liệu ghép nhóm trên là (<em>làm tròn kết quả đến hàng phần trăm</em>)", "media": "<div class=\"table-wrap\"><table class=\"q-table\"><tr><th>Cân nặng (kg)</th><th>$[4; 6)$</th><th>$[6; 8)$</th><th>$[8; 10)$</th><th>$[10; 12)$</th><th>$[12; 14)$</th></tr><tr><td>Số quả mít</td><td>$6$</td><td>$12$</td><td>$19$</td><td>$9$</td><td>$4$</td></tr></table></div>", "options": ["$2{,}19$", "$4{,}80$", "$4{,}90$", "$8{,}72$"]}, {"num": 12, "part": 1, "stem": "Kết quả luyện tập chạy cự li $100\\text{ m}$ (đơn vị: giây) của $20$ vận động viên được thống kê ở bảng bên. Độ lệch chuẩn của mẫu số liệu ghép nhóm trên là (<em>làm tròn kết quả đến hàng phần trăm</em>)", "media": "<div class=\"table-wrap\"><table class=\"q-table\"><tr><th>Thời gian (giây)</th><th>$[10{,}2; 10{,}4)$</th><th>$[10{,}4; 10{,}6)$</th><th>$[10{,}6; 10{,}8)$</th><th>$[10{,}8; 11)$</th></tr><tr><td>Số vận động viên</td><td>$3$</td><td>$7$</td><td>$8$</td><td>$2$</td></tr></table></div>", "options": ["$0{,}03$", "$0{,}17$", "$0{,}18$", "$10{,}59$"]}, {"num": 13, "part": 2, "stem": "Cho hàm số $y = f(x) = x^3 - 6x^2 + 9x - 2$. Xét tính đúng sai của các mệnh đề sau.", "media": "", "options": ["Đạo hàm của hàm số là $f'(x) = 3x^2 - 12x + 9$", "Hàm số đồng biến trên khoảng $(1; 3)$", "Điểm cực tiểu của đồ thị hàm số là $(3; -2)$", "Để hàm số $g(x) = f(x) + mx$ có hai điểm cực trị nằm về hai phía của trục tung thì $m < -9$"]}, {"num": 14, "part": 2, "stem": "Cho hàm số $y = f(x) = \\dfrac{x + \\sqrt{x^2 + 4}}{x - 1}$ có đồ thị $(C)$. Xét tính đúng sai của các mệnh đề sau.", "media": "", "options": ["Tập xác định của hàm số là $\\mathscr{D} = \\mathbb{R} \\setminus \\{1\\}$", "Đồ thị $(C)$ có đường tiệm cận đứng là $x = 1$", "Đồ thị $(C)$ chỉ có một đường tiệm cận ngang là $y = 2$", "Ba đường tiệm cận của đồ thị $(C)$ cùng với trục tung tạo thành một hình chữ nhật có diện tích bằng $2$"]}, {"num": 15, "part": 2, "stem": "Cho hàm số $y = \\dfrac{x^2 + 4x + 5}{x + 2}$ có đồ thị $(C)$. Xét tính đúng sai của các mệnh đề sau.", "media": "", "options": ["Đồ thị $(C)$ có tiệm cận đứng là $x = -2$ và tâm đối xứng là $I(-2; 0)$", "Hàm số đồng biến trên khoảng $(-3; -1)$", "Điểm cực tiểu của đồ thị $(C)$ là $x = -1$", "Đường thẳng $y = m$ cắt đồ thị $(C)$ tại hai điểm phân biệt nằm về hai phía của tiệm cận đứng $x = -2$ khi và chỉ khi $-2 < m < 2$"]}, {"num": 16, "part": 2, "stem": "Hai chiếc máy bay dân dụng đang di chuyển trong vùng kiểm soát của một đài không lưu đặt tại vị trí $O$ trên mặt đất bằng phẳng. Chọn hệ trục tọa độ $Oxyz$ với gốc $O$ tại chân đài không lưu, mặt phẳng $(Oxy)$ trùng với mặt đất, trục $Ox$ hướng về phía Tây, trục $Oy$ hướng về phía Nam và trục $Oz$ hướng thẳng đứng lên trời (<em>hình vẽ bên</em>), đơn vị trên mỗi trục tính theo kilômét. Tại thời điểm $t = 0$ (phút), máy bay thứ nhất (vị trí $A$) nằm cách đài $O$ là $15\\text{ km}$ về phía Tây, $16\\text{ km}$ về phía Nam và ở độ cao $2\\text{ km}$; máy bay thứ hai (vị trí $B$) nằm cách đài $O$ là $3\\text{ km}$ về phía Đông, $2\\text{ km}$ về phía Bắc và ở độ cao $11\\text{ km}$.", "media": "<div class=\"q-img-wrap\"><img src=\"img/de-3/q16.png\" alt=\"Hình câu 16\" class=\"q-img\"></div>", "options": ["Tại thời điểm $t = 0$, tọa độ của hai máy bay lần lượt là $A(15; 16; 2)$ và $B(-3; -2; 11)$", "Tại thời điểm $t = 0$, khoảng cách giữa hai máy bay là $27\\text{ km}$", "Kể từ thời điểm $t = 0$, máy bay thứ nhất bay thẳng đều với vectơ vận tốc $\\overrightarrow{v}_1 = (-4; -4; 2)$ và máy bay thứ hai bay thẳng đều với vectơ vận tốc $\\overrightarrow{v}_2 = (6; 4; -2)$ (đơn vị tính theo $\\text{km/phút}$). Khoảng cách ngắn nhất giữa hai máy bay trong quá trình bay là $4\\text{ km}$", "Tại thời điểm $t = 0$, một xe ra-đa di động chạy trên đường vành đai hình tròn $(C)$ tâm $O$, bán kính $2\\text{ km}$ nằm trên mặt đất $(Oxy)$ và dừng tại vị trí $M$ sao cho biểu thức $P = MA^2 + 2MB^2$ đạt giá trị nhỏ nhất. Khi đó giá trị nhỏ nhất của $P$ bằng $705$"]}, {"num": 17, "part": 3, "stem": "Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x - 2\\ln(x + 1)$ trên đoạn $[0; 3]$. Tính giá trị biểu thức $P = M - 2m$.", "media": ""}, {"num": 18, "part": 3, "stem": "Cho tứ diện đều $ABCD$ có cạnh bằng $6$. Tính giá trị của biểu thức $P = \\overrightarrow{AB} \\cdot \\left(\\overrightarrow{BC} + 2\\overrightarrow{CD}\\right)$.", "media": ""}, {"num": 19, "part": 3, "stem": "Bảng bên thống kê cân nặng (gam) của $50$ quả xoài Thanh Ca được lựa chọn ngẫu nhiên sau khi thu hoạch ở một nông trường. Tính khoảng tứ phân vị của mẫu số liệu ghép nhóm đó (<em>làm tròn kết quả đến hàng phần chục</em>).", "media": "<div class=\"table-wrap\"><table class=\"q-table\"><tr><th>Cân nặng (g)</th><th>$[250; 290)$</th><th>$[290; 330)$</th><th>$[330; 370)$</th><th>$[370; 410)$</th><th>$[410; 430)$</th></tr><tr><td>Số quả xoài</td><td>$3$</td><td>$13$</td><td>$18$</td><td>$11$</td><td>$5$</td></tr></table></div>"}, {"num": 20, "part": 3, "stem": "Một đường cáp điện được kéo từ trạm điện $A$ ở một bên sông rộng $900\\text{ m}$ đến một nhà máy $B$ ở bờ bên kia của sông, nhà máy cách trạm điện $3\\,000\\text{ m}$ tính xuôi theo bờ sông. Đường cáp được mô hình hóa thành đường gấp khúc $APB$ như hình vẽ, trong đó đoạn $PB$ đặt trên bờ sông. Biết tỉ lệ giữa chi phí kéo $1\\text{ m}$ cáp dưới nước và chi phí kéo $1\\text{ m}$ cáp trên bờ bằng $1{,}25$. Hỏi để tiết kiệm chi phí nhất thì vị trí $P$ phải cách nhà máy $B$ bao nhiêu mét?", "media": "<div class=\"q-img-wrap\"><img src=\"img/de-3/q20.png\" alt=\"Hình câu 20\" class=\"q-img\"></div>"}, {"num": 21, "part": 3, "stem": "Trong không gian $Oxyz$ (đơn vị trên mỗi trục là $1\\text{ km}$), một trạm ra-đa phát hiện một máy bay chiến đấu di chuyển với vận tốc và hướng không đổi từ điểm $M(500; 200; 8)$ đến điểm $N(800; 300; 10)$ trong $20$ phút. Nếu máy bay tiếp tục giữ nguyên vận tốc và hướng bay đó thì sau $5$ phút tiếp theo máy bay ở vị trí có tọa độ $P(a; b; c)$. Tính giá trị biểu thức $T = a + b + 2c$.", "media": ""}, {"num": 22, "part": 3, "stem": "Một công ty trung bình bán được $600$ chiếc máy lọc không khí mỗi tháng với giá $10$ triệu đồng một chiếc. Một khảo sát cho thấy nếu giảm giá bán mỗi chiếc $400$ nghìn đồng thì số lượng bán ra tăng thêm khoảng $60$ chiếc mỗi tháng. Gọi $p$ (triệu đồng) là giá bán mỗi máy, $x$ là số máy bán ra. Biết hàm cầu $p = p(x)$ là hàm số bậc nhất và hàm doanh thu là $R(p) = px$. Hỏi công ty phải bán mỗi máy lọc không khí với giá bao nhiêu triệu đồng để doanh thu thu được là lớn nhất?", "media": ""}];
+    let timeLeftSec = 90 * 60;
+    let totalTimeSec = 90 * 60;
+    let timerInterval = null;
+    let examSubmitted = false;
+
+    const userAnswers = { p1: {}, p2: {}, p3: {} };
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      let html = "";
+      let currentPart = 0;
+      const partTitles = {
+        1: "PHẦN I. Trắc nghiệm nhiều lựa chọn (0,25 đ/câu)",
+        2: "PHẦN II. Trắc nghiệm Đúng / Sai (tối đa 1,0 đ/câu)",
+        3: "PHẦN III. Trắc nghiệm trả lời ngắn (0,5 đ/câu)"
+      };
+
+      QUESTIONS.forEach(q => {
+        if (q.part !== currentPart) {
+          currentPart = q.part;
+          html += `<div class="part-banner">${partTitles[currentPart]}</div>`;
+        }
+        html += `<div class="card" id="qcard-${q.num}">`;
+        html += `<div class="q-header">Câu ${q.num}.</div>`;
+        html += `<div class="q-stem">${q.stem}</div>`;
+        if (q.media) html += q.media;
+
+        if (q.part === 1) {
+          const letters = ["A", "B", "C", "D"];
+          html += `<div class="opts">`;
+          q.options.forEach((opt, idx) => {
+            const lt = letters[idx];
+            html += `<button type="button" class="opt-btn" id="p1-${q.num}-${lt}" onclick="selectP1(${q.num}, '${lt}')">
+              <span class="opt-badge">${lt}</span>
+              <span>${opt}</span>
+            </button>`;
+          });
+          html += `</div>`;
+        } else if (q.part === 2) {
+          const subs = ["a", "b", "c", "d"];
+          html += `<div>`;
+          q.options.forEach((opt, idx) => {
+            const sk = subs[idx];
+            html += `<div class="tf-row">
+              <div class="tf-text"><strong>${sk})</strong> ${opt}</div>
+              <div class="tf-btns">
+                <button type="button" class="tf-btn" id="p2-${q.num}-${sk}-D" onclick="selectP2(${q.num}, '${sk}', 'D')">Đ</button>
+                <button type="button" class="tf-btn" id="p2-${q.num}-${sk}-S" onclick="selectP2(${q.num}, '${sk}', 'S')">S</button>
+              </div>
+            </div>`;
+          });
+          html += `</div>`;
+        } else if (q.part === 3) {
+          html += `<input type="text" class="short-input" id="p3-${q.num}" placeholder="Nhập đáp số (VD: 12 hoặc 63,5)" oninput="inputP3(${q.num}, this.value)" />`;
+        }
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById("questionsContainer"), {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false}
+          ],
+          macros: {
+            "\\heva": "\\left\\{\\begin{aligned}#1\\end{aligned}\\right.",
+            "\\hoac": "\\left[\\begin{aligned}#1\\end{aligned}\\right."
+          },
+          throwOnError: false
+        });
+      }
+    }
+
+    function selectP1(qNum, letter) {
+      if (examSubmitted) return;
+      userAnswers.p1[qNum] = letter;
+      ["A", "B", "C", "D"].forEach(l => {
+        const el = document.getElementById(`p1-${qNum}-${l}`);
+        if (el) el.classList.toggle("selected", l === letter);
+      });
+      updateProgress();
+    }
+
+    function selectP2(qNum, subKey, val) {
+      if (examSubmitted) return;
+      if (!userAnswers.p2[qNum]) userAnswers.p2[qNum] = {};
+      userAnswers.p2[qNum][subKey] = val;
+      const btnD = document.getElementById(`p2-${qNum}-${subKey}-D`);
+      const btnS = document.getElementById(`p2-${qNum}-${subKey}-S`);
+      if (btnD) btnD.classList.toggle("active-d", val === "D");
+      if (btnS) btnS.classList.toggle("active-s", val === "S");
+      updateProgress();
+    }
+
+    function inputP3(qNum, val) {
+      if (examSubmitted) return;
+      if (val.trim()) userAnswers.p3[qNum] = val.trim();
+      else delete userAnswers.p3[qNum];
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let done = Object.keys(userAnswers.p1).length + Object.keys(userAnswers.p3).length;
+      QUESTIONS.filter(q => q.part === 2).forEach(q => {
+        const obj = userAnswers.p2[q.num] || {};
+        if (Object.keys(obj).length === 4) done++;
+      });
+      document.getElementById("progressTxt").textContent = `Đã làm: ${done} / ${QUESTIONS.length} câu`;
+    }
+
+    function startTimer() {
+      const box = document.getElementById("timerBox");
+      timerInterval = setInterval(() => {
+        if (timeLeftSec <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+          return;
+        }
+        timeLeftSec--;
+        const m = Math.floor(timeLeftSec / 60);
+        const s = timeLeftSec % 60;
+        box.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }, 1000);
+    }
+
+    async function checkExamStatus() {
+      if (!API_URL || API_URL.includes("DAN_LINK_WEB_APP")) return;
+      try {
+        const res = await fetch(`${API_URL}?action=status&maDe=${encodeURIComponent(MA_DE)}`);
+        const data = await res.json();
+        const banner = document.getElementById("statusBanner");
+        if (!data.isOpen) {
+          banner.className = "alert-box alert-closed";
+          banner.textContent = data.message || "Đề thi hiện đã đóng.";
+          banner.style.display = "block";
+          document.getElementById("submitBtn").disabled = true;
+        } else if (data.deadlineText) {
+          banner.className = "alert-box alert-info";
+          banner.textContent = `Hạn nộp bài: ${data.deadlineText}`;
+          banner.style.display = "block";
+        }
+      } catch (e) {}
+    }
+
+    async function submitExam(autoTimeUp = false) {
+      if (examSubmitted) return;
+      const hoTen = document.getElementById("hoTen").value.trim();
+      const lop = document.getElementById("lop").value.trim();
+      if (!hoTen || !lop) {
+        alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp bài!");
+        document.getElementById("hoTen").focus();
+        return;
+      }
+      if (!autoTimeUp && !confirm("Bạn chắc chắn muốn nộp bài?")) return;
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang chấm...";
+
+      try {
+        const payload = {
+          maDe: MA_DE,
+          hoTen: hoTen,
+          lop: lop,
+          timeSpentSec: totalTimeSec - timeLeftSec,
+          answers: userAnswers
+        };
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          alert(data.error || "Không nộp được bài.");
+          btn.disabled = false;
+          btn.textContent = "Nộp bài";
+          return;
+        }
+        examSubmitted = true;
+        clearInterval(timerInterval);
+        document.getElementById("examArea").style.display = "none";
+        document.getElementById("bottomBar").style.display = "none";
+        const resArea = document.getElementById("resultArea");
+        resArea.style.display = "block";
+        resArea.innerHTML = `
+          <div style="font-size:18px;font-weight:700;color:#15803d;">Nộp bài thành công!</div>
+          <div style="color:#475569;margin-top:4px;">Học sinh: <strong>${data.hoTen}</strong> &ndash; Lớp: <strong>${data.lop}</strong></div>
+          <div class="score-big">${data.tongDiem} <span style="font-size:20px;color:#475569;">/ 10</span></div>
+          <div class="score-sub">
+            <div class="score-pill">Phần I<b>${data.diemP1} đ</b><span>(${data.soCauDungP1}/${data.tongP1} câu)</span></div>
+            <div class="score-pill">Phần II<b>${data.diemP2} đ</b><span>(${data.tongP2} câu Đ/S)</span></div>
+            <div class="score-pill">Phần III<b>${data.diemP3} đ</b><span>(${data.soCauDungP3}/${data.tongP3} câu)</span></div>
+          </div>
+          <p style="margin-top:16px;font-size:14px;color:#64748b;">Đáp án chi tiết và nhận xét sẽ được giáo viên cung cấp trên lớp.</p>
+        `;
+      } catch (err) {
+        alert("Lỗi kết nối khi nộp bài. Vui lòng thử lại!");
+        btn.disabled = false;
+        btn.textContent = "Nộp bài";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderQuestions();
+      startTimer();
+      checkExamStatus();
+    });
+  </script>
+</body>
+</html>
